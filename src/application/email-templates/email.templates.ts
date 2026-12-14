@@ -2,19 +2,16 @@
  * Templates de e-mail do Apaixone-se — Saquarema
  *
  * Centraliza todos os HTMLs transacionais.
- * Para alterar visual, cores ou conteúdo: edite apenas este arquivo.
+ * Para alterar o conteúdo, edite este arquivo; para cores, logo e rodapé, edite layout-email.ts.
  *
  * Padrão:
- *   - Logo: https://apaixonese.saquarema.rj.gov.br/images/apaixone-se.png
- *   - Cores: gradiente teal (#0a4f54 → #0d8a82), accent laranja (#f97316)
- *   - Max-width: 600px, responsivo
- *   - Rodapé com link para o site
+ *   - Topo, cores, logo e rodapé: layout-email.ts (mesmo padrão dos outros sites da Prefeitura)
+ *   - Aqui ficam só os miolos de cada e-mail
  */
 
-const LOGO_URL = "https://apaixonese.saquarema.rj.gov.br/images/apaixone-se.png";
-const SITE_URL = "https://apaixonese.saquarema.rj.gov.br";
+import { layoutEmail } from "./layout-email";
 
-/** Estrutura base compartilhada por todos os templates */
+/** Estrutura base compartilhada por todos os templates: o layout padrão (topo, faixa de cores e rodapé com LAB-ISA). */
 function baseLayout({
   title,
   preheader,
@@ -24,72 +21,7 @@ function baseLayout({
   preheader: string;
   body: string;
 }): string {
-  return /* html */ `
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light" />
-  <title>${title}</title>
-  <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
-</head>
-<body style="margin:0;padding:0;background-color:#f0f4f8;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;">
-
-  <!-- Preheader (oculto, aparece no preview do cliente de e-mail) -->
-  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">
-    ${preheader}&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
-  </div>
-
-  <!-- Wrapper geral -->
-  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f0f4f8;">
-    <tr>
-      <td align="center" style="padding:32px 16px;">
-
-        <!-- Card principal -->
-        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
-
-          <!-- Header com gradiente e logo -->
-          <tr>
-            <td style="background:linear-gradient(135deg,#0a4f54 0%,#0d8a82 60%,#0b6b6b 100%);border-radius:16px 16px 0 0;padding:36px 40px 28px;text-align:center;">
-              <img
-                src="${LOGO_URL}"
-                alt="Apaixone-se Saquarema"
-                width="220"
-                style="max-width:220px;width:100%;height:auto;display:inline-block;"
-              />
-            </td>
-          </tr>
-
-          <!-- Corpo do e-mail -->
-          <tr>
-            <td style="background:#ffffff;padding:40px 40px 32px;">
-              ${body}
-            </td>
-          </tr>
-
-          <!-- Rodapé -->
-          <tr>
-            <td style="background:#f8fafc;border-radius:0 0 16px 16px;padding:24px 40px;text-align:center;border-top:1px solid #e2e8f0;">
-              <p style="margin:0 0 8px;font-size:13px;color:#64748b;">
-                Este e-mail foi enviado automaticamente pelo
-                <a href="${SITE_URL}" style="color:#0d8a82;text-decoration:none;font-weight:600;">Apaixone-se Saquarema</a>.
-              </p>
-              <p style="margin:0;font-size:12px;color:#94a3b8;">
-                Se você não solicitou esta mensagem, pode ignorá-la com segurança.
-              </p>
-            </td>
-          </tr>
-
-        </table>
-        <!-- / Card principal -->
-
-      </td>
-    </tr>
-  </table>
-
-</body>
-</html>`;
+  return layoutEmail({ tituloDocumento: title, previa: preheader, conteudoHtml: body });
 }
 
 // =========================================================
